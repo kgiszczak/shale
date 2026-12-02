@@ -1,4 +1,7 @@
-## [Unreleased]
+## [1.3.0] - 2026-12-02
+
+### Added
+- [Verseth] Add support for x-www-form-urlencoded format
 
 ### Fixed
 - [gaoflow] Fix `Type::Decimal.cast` raising on floats with a long decimal expansion (e.g. `0.1 + 0.2`)
