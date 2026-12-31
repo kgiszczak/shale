@@ -26,7 +26,7 @@ module Shale
         end
 
         def as_json(value, **)
-          value.to_f
+          cast(value)&.to_s('F')
         end
 
         def as_yaml(value, **)

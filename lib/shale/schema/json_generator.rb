@@ -51,7 +51,6 @@ module Shale
 
       register_json_type(Shale::Type::Boolean, Shale::Schema::JSONGenerator::Boolean)
       register_json_type(Shale::Type::Date, Shale::Schema::JSONGenerator::Date)
-      register_json_type(Shale::Type::Decimal, Shale::Schema::JSONGenerator::Float)
       register_json_type(Shale::Type::Float, Shale::Schema::JSONGenerator::Float)
       register_json_type(Shale::Type::Integer, Shale::Schema::JSONGenerator::Integer)
       register_json_type(Shale::Type::Time, Shale::Schema::JSONGenerator::Time)

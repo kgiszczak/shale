@@ -60,6 +60,12 @@ RSpec.describe Shale::Type::Decimal do
     end
   end
 
+  describe '.as_json' do
+    it 'returns nil for nil' do
+      expect(described_class.as_json(nil)).to eq(nil)
+    end
+  end
+
   it 'is a registered type' do
     expect(Shale::Type.lookup(:decimal)).to eq(described_class)
   end
@@ -79,6 +85,18 @@ RSpec.describe Shale::Type::Decimal do
     it 'round-trips a decimal computed from a float' do
       json = mapper.new(value: 0.1 + 0.2).to_json
       expect(mapper.from_json(json).value).to eq(BigDecimal('0.30000000000000004'))
+    end
+
+    it 'writes a string that keeps every digit' do
+      json = '{"value":"12345678901234567890.123456789"}'
+      expect(mapper.from_json(json).to_json).to eq(json)
+    end
+
+    it 'writes an integer added to a collection as a string' do
+      mapper.attribute :values, Shale::Type::Decimal, collection: true
+      obj = mapper.new
+      obj.values << 5
+      expect(obj.to_json).to eq('{"values":["5.0"]}')
     end
   end
 end

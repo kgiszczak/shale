@@ -135,7 +135,7 @@ RSpec.describe Shale::Schema::JSONGenerator do
               'format' => 'date',
             },
             'decimal' => {
-              'type' => %w[number null],
+              'type' => %w[string null],
             },
             'float' => {
               'type' => %w[number null],
@@ -163,8 +163,8 @@ RSpec.describe Shale::Schema::JSONGenerator do
               'default' => '2021-01-01',
             },
             'decimal_default' => {
-              'type' => %w[number null],
-              'default' => 1.0,
+              'type' => %w[string null],
+              'default' => '1.0',
             },
             'float_default' => {
               'type' => %w[number null],
@@ -197,7 +197,7 @@ RSpec.describe Shale::Schema::JSONGenerator do
             },
             'decimal_collection' => {
               'type' => 'array',
-              'items' => { 'type' => 'number' },
+              'items' => { 'type' => 'string' },
             },
             'float_collection' => {
               'type' => 'array',
