@@ -1,3 +1,8 @@
+## [Unreleased]
+
+### Changed
+- [vikashagarwal] Write `:decimal` attributes as strings in JSON, as the JSON Schema already says (`"9.99"` instead of `9.99`)
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

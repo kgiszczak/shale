@@ -24,6 +24,7 @@ module ShaleSchemaJSONGeneratorTesting
   class Root < Shale::Mapper
     attribute :boolean, :boolean
     attribute :date, :date
+    attribute :decimal, :decimal
     attribute :float, :float
     attribute :integer, :integer
     attribute :string, :string
@@ -32,6 +33,7 @@ module ShaleSchemaJSONGeneratorTesting
 
     attribute :boolean_default, :boolean, default: -> { true }
     attribute :date_default, :date, default: -> { Date.new(2021, 1, 1) }
+    attribute :decimal_default, :decimal, default: -> { BigDecimal('1.0') }
     attribute :float_default, :float, default: -> { 1.0 }
     attribute :integer_default, :integer, default: -> { 1 }
     attribute :string_default, :string, default: -> { 'string' }
@@ -42,6 +44,7 @@ module ShaleSchemaJSONGeneratorTesting
 
     attribute :boolean_collection, :boolean, collection: true
     attribute :date_collection, :date, collection: true
+    attribute :decimal_collection, :decimal, collection: true
     attribute :float_collection, :float, collection: true
     attribute :integer_collection, :integer, collection: true
     attribute :string_collection, :string, collection: true
@@ -131,6 +134,9 @@ RSpec.describe Shale::Schema::JSONGenerator do
               'type' => %w[string null],
               'format' => 'date',
             },
+            'decimal' => {
+              'type' => %w[string null],
+            },
             'float' => {
               'type' => %w[number null],
             },
@@ -155,6 +161,10 @@ RSpec.describe Shale::Schema::JSONGenerator do
               'type' => %w[string null],
               'format' => 'date',
               'default' => '2021-01-01',
+            },
+            'decimal_default' => {
+              'type' => %w[string null],
+              'default' => '1.0',
             },
             'float_default' => {
               'type' => %w[number null],
@@ -184,6 +194,10 @@ RSpec.describe Shale::Schema::JSONGenerator do
             'date_collection' => {
               'type' => 'array',
               'items' => { 'type' => 'string', 'format' => 'date' },
+            },
+            'decimal_collection' => {
+              'type' => 'array',
+              'items' => { 'type' => 'string' },
             },
             'float_collection' => {
               'type' => 'array',

@@ -250,7 +250,7 @@ RSpec.describe Shale::Type::Complex do
           {
             "type_boolean": true,
             "type_date": "2022-01-01",
-            "type_decimal": 1.1,
+            "type_decimal": "1.1",
             "type_float": 1.1,
             "type_integer": 1,
             "type_string": "foo",
@@ -259,7 +259,7 @@ RSpec.describe Shale::Type::Complex do
             "child": {
               "type_boolean": true,
               "type_date": "2022-01-01",
-              "type_decimal": 1.1,
+              "type_decimal": "1.1",
               "type_float": 1.1,
               "type_integer": 1,
               "type_string": "foo",
@@ -275,8 +275,8 @@ RSpec.describe Shale::Type::Complex do
               "2022-01-02"
             ],
             "type_decimal_collection": [
-              1.1,
-              2.2
+              "1.1",
+              "2.2"
             ],
             "type_float_collection": [
               1.1,
@@ -303,7 +303,7 @@ RSpec.describe Shale::Type::Complex do
               {
                 "type_boolean": true,
                 "type_date": "2022-01-01",
-                "type_decimal": 1.1,
+                "type_decimal": "1.1",
                 "type_float": 1.1,
                 "type_integer": 1,
                 "type_string": "foo",
@@ -313,7 +313,7 @@ RSpec.describe Shale::Type::Complex do
               {
                 "type_boolean": true,
                 "type_date": "2022-01-01",
-                "type_decimal": 1.1,
+                "type_decimal": "1.1",
                 "type_float": 1.1,
                 "type_integer": 1,
                 "type_string": "foo",
