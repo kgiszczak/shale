@@ -50,6 +50,34 @@ module ComplexSpec__Types # rubocop:disable Naming/ClassAndModuleCamelCase
       map 'type_value', to: :type_value
     end
   end
+
+  class XmlAttributes < Shale::Mapper
+    attribute :type_boolean, Shale::Type::Boolean
+    attribute :type_date, Shale::Type::Date
+    attribute :type_decimal, Shale::Type::Decimal
+    attribute :type_time, Shale::Type::Time
+    attribute :content, Shale::Type::Decimal
+
+    xml do
+      root 'root'
+      map_attribute 'type_boolean', to: :type_boolean
+      map_attribute 'type_date', to: :type_date
+      map_attribute 'type_decimal', to: :type_decimal
+      map_attribute 'type_time', to: :type_time
+      map_content to: :content
+    end
+  end
+
+  class XmlCollections < Shale::Mapper
+    attribute :type_decimal, Shale::Type::Decimal, collection: true
+    attribute :content, Shale::Type::Decimal, collection: true
+
+    xml do
+      root 'root'
+      map_attribute 'type_decimal', to: :type_decimal
+      map_content to: :content
+    end
+  end
 end
 
 RSpec.describe Shale::Type::Complex do
@@ -594,6 +622,41 @@ RSpec.describe Shale::Type::Complex do
           result = instance.to_xml(pretty: true)
           expect(result).to eq(xml.gsub(/\n\z/, ''))
         end
+      end
+    end
+
+    context 'with XML attributes and content' do
+      let(:mapper) { ComplexSpec__Types::XmlAttributes }
+      let(:instance) do
+        mapper.new(
+          type_boolean: false,
+          type_date: '2022-01-01',
+          type_decimal: '1.1',
+          type_time: '2021-01-01T10:10:10+01:00',
+          content: '2.2'
+        )
+      end
+      let(:xml) do
+        '<root type_boolean="false" type_date="2022-01-01" type_decimal="1.1" ' \
+          'type_time="2021-01-01T10:10:10+01:00">2.2</root>'
+      end
+
+      it 'converts objects to XML' do
+        expect(instance.to_xml).to eq(xml)
+      end
+
+      it 'keeps false when the XML is mapped back to object' do
+        expect(mapper.from_xml(instance.to_xml).type_boolean).to eq(false)
+      end
+
+      it 'leaves out nil values' do
+        expect(mapper.new.to_xml).to eq('<root></root>')
+      end
+
+      it 'does not convert collections' do
+        instance = ComplexSpec__Types::XmlCollections.new(type_decimal: ['1.1'], content: ['2.2'])
+
+        expect(instance.to_xml).to include('1.1').and include('2.2')
       end
     end
   end
