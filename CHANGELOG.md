@@ -3,6 +3,9 @@
 ### Changed
 - [vikashagarwal] Write `:decimal` attributes as strings in JSON, as the JSON Schema already says (`"9.99"` instead of `9.99`)
 
+### Fixed
+- [vikashagarwal] Write boolean, decimal and time values in XML attributes and content the same way as in XML elements (`false` became an empty attribute with REXML, `9.99` became `0.999e1`)
+
 ## [1.3.0] - 2026-12-02
 
 ### Added

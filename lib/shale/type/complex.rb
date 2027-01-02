@@ -751,6 +751,7 @@ module Shale
               next if except&.key?(attribute.name)
 
               value = receiver.send(attribute.name) if receiver
+              value = attribute.type.as_xml_value(value) unless value.nil? || attribute.collection?
 
               if mapping.render_nil? || !value.nil?
                 doc.add_namespace(mapping.namespace.prefix, mapping.namespace.name)
@@ -791,6 +792,10 @@ module Shale
 
                 unless skip
                   value = receiver.send(attribute.name) if receiver
+
+                  unless value.nil? || attribute.collection?
+                    value = attribute.type.as_xml_value(value)
+                  end
 
                   if content_mapping.cdata
                     doc.create_cdata(value.to_s, element)
